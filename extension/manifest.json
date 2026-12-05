@@ -3,21 +3,8 @@
   "name": "ClearVote",
   "version": "0.1.0",
   "description": "ClearVote helps users review political and civic claims using evidence-based analysis.",
-  "action": {
-    "default_popup": "src/popup.html"
-  },
-  "content_scripts": [
-    {
-      "matches": [
-        "http://*/*",
-        "https://*/*"
-      ],
-      "js": [
-        "src/VisibleTextExtractor.js",
-        "src/content.js"
-      ],
-      "run_at": "document_idle"
-    }
-  ],
-  "permissions": []
+  "action": { "default_popup": "src/popup.html" },
+  "background": { "service_worker": "src/ResultHandoff.mjs", "type": "module" },
+  "permissions": ["activeTab", "scripting"],
+  "content_scripts": []
 }
