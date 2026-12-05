@@ -2,20 +2,13 @@
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend.app.config.ApplicationConfig import ApplicationConfig
 from backend.app.routes.AnalyzeRoute import router
 
 
-app = FastAPI(
-    title=ApplicationConfig.APP_NAME,
-    version=ApplicationConfig.APP_VERSION,
-)
-app.include_router(router)
-
-
-@app.exception_handler(RequestValidationError)
 async def invalid_request(
     request: Request, exc: RequestValidationError,
 ) -> JSONResponse:
@@ -26,7 +19,27 @@ async def invalid_request(
     )
 
 
-@app.get("/health")
 def health_check() -> dict[str, str]:
     """Return a simple health response for local and deployed checks."""
     return {"status": "ok", "environment": ApplicationConfig.get_environment()}
+
+
+def create_app() -> FastAPI:
+    """Configure routes and browser access for the selected environment."""
+    application = FastAPI(
+        title=ApplicationConfig.APP_NAME,
+        version=ApplicationConfig.APP_VERSION,
+    )
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=ApplicationConfig.get_allowed_origins(),
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
+    application.add_exception_handler(RequestValidationError, invalid_request)
+    application.add_api_route("/health", health_check, methods=["GET"])
+    application.include_router(router)
+    return application
+
+
+app = create_app()

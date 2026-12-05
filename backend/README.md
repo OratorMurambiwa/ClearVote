@@ -77,7 +77,8 @@ Current configuration includes:
 
 ```text
 CLEARVOTE_ENV=development
-CLEARVOTE_ALLOWED_ORIGIN=*
+CLEARVOTE_ALLOWED_ORIGIN=http://localhost:5173,http://127.0.0.1:5173
+CLEARVOTE_ANALYSIS_TIMEOUT_SECONDS=10
 ```
 
 A local `.env` file can be added later when environment-specific configuration or secrets are required.
@@ -108,3 +109,11 @@ Install `httpx` alongside the backend requirements to run the HTTP tests:
 python -m pip install httpx
 python -m unittest discover -s backend/tests -p 'Test*.py' -v
 ```
+Configure browser access with a comma-separated list of exact origins,
+including any results site or extension origin. Production defaults to an
+empty cross-origin allowlist and rejects wildcard configuration. The API
+does not permit cross-origin credentials.
+
+The analysis timeout defaults to 10 seconds. A deadline returns HTTP 504
+with `SERVICE_UNAVAILABLE`. Unexpected analysis errors return HTTP 500
+with `ANALYSIS_FAILED`. Both responses omit exception details and request text.
