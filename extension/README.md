@@ -24,3 +24,20 @@ The extension service worker holds a short-lived, single-use result in
 memory for Learn More. Its URL contains only an opaque random fragment.
 The worker clears the result on read, expiry, or worker shutdown. Read
 failures prompt the user to analyze the original page again.
+
+## Local browser regression
+
+With the mock backend running, build the extension and execute the Chromium
+test from the repository root. Install Playwright in a disposable tooling
+directory if it is unavailable locally. Set `CLEARVOTE_PLAYWRIGHT_MODULE`
+to that installation's `node_modules/playwright` path and, if used,
+`PLAYWRIGHT_BROWSERS_PATH` to the matching browser directory.
+
+```sh
+node --test frontend/tests/browser/LocalFlow.test.cjs
+```
+
+The test opens the popup document directly while the local article tab is
+active. It uses the real extension APIs and local backend for the mock
+analysis. A separate browser fixture exercises timeout, retry, warnings,
+and source rendering. The test does not exercise Chrome's toolbar button.
