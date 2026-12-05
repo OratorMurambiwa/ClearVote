@@ -221,3 +221,35 @@ p {
         animation: none;
     }
 }
+.clearvote-source-card {
+    overflow-wrap: anywhere;
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+}
+
+.clearvote-source-card > * {
+    margin-bottom: 0;
+}
+
+.clearvote-source-link {
+    color: light-dark(#5034cc, #b8aaff);
+    text-decoration: underline;
+}
+
+.clearvote-source-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.clearvote-status-warning {
+    color: light-dark(#7d4600, #ffc66d);
+}
+
+.clearvote-status-success {
+    color: light-dark(#136331, #85df9f);
+}
+
+.clearvote-status-error {
+    color: light-dark(#9c2929, #ffadad);
+}
