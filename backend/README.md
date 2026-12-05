@@ -96,4 +96,15 @@ The backend currently includes:
 - input validation
 - 5,000-character request limit
 
-The full `/analyze` endpoint, claim detection, evidence retrieval, and verification pipeline will be implemented in later tasks.
+POST `/analyze` accepts JSON such as `{"text":"Example claim."}`. It returns a
+mock `NOT_ENOUGH_EVIDENCE` response with no sources. The mock performs no
+verification or retrieval. Invalid JSON or missing/blank text returns HTTP
+422 with `INVALID_REQUEST`. Normalized passages over 5,000 characters return
+HTTP 413 with `TEXT_TOO_LONG`.
+
+Install `httpx` alongside the backend requirements to run the HTTP tests:
+
+```powershell
+python -m pip install httpx
+python -m unittest discover -s backend/tests -p 'Test*.py' -v
+```
