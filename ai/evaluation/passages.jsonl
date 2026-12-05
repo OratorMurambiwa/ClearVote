@@ -1,0 +1,20 @@
+{"id":"text-01","group":"electoral","text":"The U.S. president is chosen by a national popular vote.","political":true,"check_worthy":true,"source_url":"https://www.archives.gov/electoral-college/faq","origin":"source_backed"}
+{"id":"text-02","group":"electoral","text":"The Electoral College should be easier to understand.","political":true,"check_worthy":false,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-03","group":"electoral","text":"Electoral vote totals determine the winner of the U.S. presidential election.","political":true,"check_worthy":true,"source_url":"https://www.archives.gov/electoral-college/faq","origin":"source_backed"}
+{"id":"text-04","group":"contingent","text":"If no candidate wins an electoral majority, the House selects the president from the top three electoral vote recipients.","political":true,"check_worthy":true,"source_url":"https://www.archives.gov/electoral-college/faq","origin":"source_backed"}
+{"id":"text-05","group":"contingent","text":"The Senate picks the president during a contingent election.","political":true,"check_worthy":true,"source_url":"https://www.archives.gov/electoral-college/faq","origin":"source_backed"}
+{"id":"text-06","group":"contingent","text":"Is a contingent election a good idea?","political":true,"check_worthy":false,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-07","group":"municipal","text":"The fictional town council approved the budget by a vote of 6–1.","political":true,"check_worthy":true,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-08","group":"municipal","text":"Fictional campaign slogan: A stronger town starts here.","political":true,"check_worthy":false,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-09","group":"municipal","text":"The fictional city will probably vote for the incumbent.","political":true,"check_worthy":false,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-10","group":"municipal","text":"The fictional council approved a budget of $8 million for 2024.","political":true,"check_worthy":true,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-11","group":"school","text":"The fictional school board voted to revise its bus routes.","political":true,"check_worthy":true,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-12","group":"school","text":"The fictional debate over school zoning has been frustrating.","political":true,"check_worthy":false,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-13","group":"sports","text":"Our club won the championship election for team captain.","political":false,"check_worthy":true,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-14","group":"sports","text":"The fictional basketball team won 92–88 on Friday.","political":false,"check_worthy":true,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-15","group":"sports","text":"That was the most exciting game ever.","political":false,"check_worthy":false,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-16","group":"home","text":"Fold the dough twice before baking.","political":false,"check_worthy":false,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-17","group":"home","text":"This fictional book club voted to read two novels in June.","political":false,"check_worthy":true,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-18","group":"home","text":"I think blue is the nicest color.","political":false,"check_worthy":false,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-19","group":"science","text":"Water freezes at around zero degrees Celsius under standard atmospheric pressure.","political":false,"check_worthy":true,"source_url":null,"origin":"authored_fixture"}
+{"id":"text-20","group":"science","text":"I wonder whether the leaves will turn orange.","political":false,"check_worthy":false,"source_url":null,"origin":"authored_fixture"}
