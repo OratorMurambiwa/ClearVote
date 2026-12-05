@@ -1,20 +1,25 @@
 """Development-only contract-compliant analysis route."""
 
+import asyncio
+
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
 from backend.app.AnalyzeRequestPreprocessor import (
     AnalyzeRequestPreprocessor, TextTooLongError,
 )
+from backend.app.config.ApplicationConfig import ApplicationConfig
 from backend.app.models.AnalyzeRequest import AnalyzeRequest
 from backend.app.models.AnalyzeResult import AnalyzeResult
+from backend.app.services.MockAnalysisService import MockAnalysisService
 
 router = APIRouter()
+analysis_service = MockAnalysisService()
 
 
 @router.post("/analyze", response_model=AnalyzeResult)
 async def analyze(request: AnalyzeRequest) -> AnalyzeResult | JSONResponse:
-    """Validate the passage and return a clearly marked mock result."""
+    """Validate the passage and enforce a deadline on analysis."""
     try:
         text = AnalyzeRequestPreprocessor.preprocess_text(request.text)
     except TextTooLongError as exc:
@@ -26,10 +31,17 @@ async def analyze(request: AnalyzeRequest) -> AnalyzeResult | JSONResponse:
             status_code=422, content={"error": "INVALID_REQUEST", "message": str(exc)}
         )
 
-    return AnalyzeResult(
-        claim=text,
-        status="NOT_ENOUGH_EVIDENCE",
-        assessment="Mock result for development.",
-        explanation="ClearVote has not verified this passage or retrieved any evidence.",
-        sources=[],
-    )
+    try:
+        return await asyncio.wait_for(
+            analysis_service.analyze(text), timeout=ApplicationConfig.get_analysis_timeout()
+        )
+    except TimeoutError:
+        return JSONResponse(status_code=504, content={
+            "error": "SERVICE_UNAVAILABLE",
+            "message": "Analysis timed out. Try again later.",
+        })
+    except Exception:
+        return JSONResponse(status_code=500, content={
+            "error": "ANALYSIS_FAILED",
+            "message": "ClearVote could not complete this analysis.",
+        })
