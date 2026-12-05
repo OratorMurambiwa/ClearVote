@@ -253,3 +253,25 @@ p {
 .clearvote-status-error {
     color: light-dark(#9c2929, #ffadad);
 }
+
+.clearvote-result-state {
+    padding: var(--space-5);
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    overflow-wrap: anywhere;
+}
+
+.clearvote-result-state p {
+    margin-top: var(--space-3);
+    line-height: 1.5;
+}
+
+.clearvote-result-assessment {
+    font-weight: var(--font-weight-semibold);
+}
+
+.clearvote-button:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 3px;
+}
