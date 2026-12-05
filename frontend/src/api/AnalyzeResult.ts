@@ -1,3 +1,5 @@
+import { safe_source_url } from "./SourceUrl.ts";
+
 const RESULT_STATES = {
     RELEVANT_FACT_CHECK: "success",
     RELATED_FACT_CHECK: "success",
@@ -8,10 +10,10 @@ const RESULT_STATES = {
     VERIFICATION_UNAVAILABLE: "verification-unavailable",
 } as const;
 
-type ResultStatus = keyof typeof RESULT_STATES;
+export type ResultStatus = keyof typeof RESULT_STATES;
 type ResultKind = typeof RESULT_STATES[ResultStatus];
 
-interface EvidenceSource {
+export interface EvidenceSource {
     url: string;
     title?: string | null;
     publisher?: string | null;
@@ -38,14 +40,7 @@ function is_object(value: unknown): value is Record<string, unknown> {
 
 function is_source(value: unknown): value is EvidenceSource {
     if (!is_object(value) || typeof value.url !== "string") return false;
-    try {
-        const url = new URL(value.url);
-        if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
-            return false;
-        }
-    } catch {
-        return false;
-    }
+    if (!safe_source_url(value.url)) return false;
     return ["title", "publisher", "published_date", "snippet"].every((key) =>
         value[key] === undefined || value[key] === null || typeof value[key] === "string"
     );
