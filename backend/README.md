@@ -1,8 +1,7 @@
 # ClearVote Backend
 
-The FastAPI scaffold exposes `GET /health`. Text preprocessing is available
-and has its own unit tests. [The API contract](../docs/api-contract.md) describes
-the planned `POST /analyze` endpoint.
+The FastAPI backend exposes `GET /health`. Text preprocessing is available
+and has its own unit tests. [The API contract](../docs/api-contract.md) describes `POST /analyze` endpoint.
 
 ## Prerequisites
 
@@ -48,4 +47,21 @@ directly. `CLEARVOTE_ALLOWED_ORIGIN` is reserved for CORS configuration.
 
 No API keys are required for the health check or tests. Keep credentials out of
 source control. The extension and backend can be verified independently.
-Claim detection, evidence retrieval, and HTTP analysis remain future work.
+The analysis flow defaults to attribution-first evidence retrieval.
+
+
+## Analysis and readiness
+
+`POST /analyze` uses the evidence pipeline by default. Set
+`CLEARVOTE_GOOGLE_FACT_CHECK_API_KEY` in the backend environment for authorized
+Google searches. Optional live retrieval requires
+`CLEARVOTE_ENABLE_LIVE_RETRIEVAL=1` and a server-side `TAVILY_API_KEY`.
+The disabled-by-default advisory ranker accepts `CLEARVOTE_ADVISORY_MODEL=bart`
+with optional model dependencies and a locally cached checkpoint.
+
+A development mock is available only with `CLEARVOTE_ENV=development`
+and `CLEARVOTE_ENABLE_MOCK_ANALYSIS=1`. The mock is explicitly labeled.
+The `/ready` endpoint reports configuration presence and mode without
+provider calls or exposing credentials. It does not establish provider
+availability. The analysis worker uses a single slot, holds it until any
+timed-out job exits, and rejects excess requests with a structured 503.
