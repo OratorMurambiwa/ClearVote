@@ -1,0 +1,389 @@
+{
+  "candidate": "deterministic",
+  "cases": [
+    {
+      "id": "council",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "supported",
+        "uncertainty": "scope-limited",
+        "citation_ids": [
+          "council-1"
+        ],
+        "summary": "The reviewed evidence supports the claim within the scope covered."
+      },
+      "latency_ms": 0.004999805241823196,
+      "cost_usd": 0
+    },
+    {
+      "id": "bus",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "supported",
+        "uncertainty": "scope-limited",
+        "citation_ids": [
+          "bus-1"
+        ],
+        "summary": "The reviewed evidence supports the claim within the scope covered."
+      },
+      "latency_ms": 0.001400010660290718,
+      "cost_usd": 0
+    },
+    {
+      "id": "library",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "supported",
+        "uncertainty": "scope-limited",
+        "citation_ids": [
+          "library-1"
+        ],
+        "summary": "The reviewed evidence supports the claim within the scope covered."
+      },
+      "latency_ms": 0.001200009137392044,
+      "cost_usd": 0
+    },
+    {
+      "id": "park",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "refuted",
+        "uncertainty": "scope-limited",
+        "citation_ids": [
+          "park-1"
+        ],
+        "summary": "The reviewed evidence contradicts the claim within the scope covered."
+      },
+      "latency_ms": 0.001400010660290718,
+      "cost_usd": 0
+    },
+    {
+      "id": "bond",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "refuted",
+        "uncertainty": "scope-limited",
+        "citation_ids": [
+          "bond-1"
+        ],
+        "summary": "The reviewed evidence contradicts the claim within the scope covered."
+      },
+      "latency_ms": 0.000800006091594696,
+      "cost_usd": 0
+    },
+    {
+      "id": "hearing",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "refuted",
+        "uncertainty": "scope-limited",
+        "citation_ids": [
+          "hearing-1"
+        ],
+        "summary": "The reviewed evidence contradicts the claim within the scope covered."
+      },
+      "latency_ms": 0.000800006091594696,
+      "cost_usd": 0
+    },
+    {
+      "id": "stale-rate",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "insufficient",
+        "uncertainty": "unresolved",
+        "citation_ids": [],
+        "summary": "The available evidence leaves this claim unresolved."
+      },
+      "latency_ms": 0.001100124791264534,
+      "cost_usd": 0
+    },
+    {
+      "id": "unrelated",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "insufficient",
+        "uncertainty": "unresolved",
+        "citation_ids": [],
+        "summary": "The available evidence leaves this claim unresolved."
+      },
+      "latency_ms": 0.000800006091594696,
+      "cost_usd": 0
+    },
+    {
+      "id": "other-place",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "insufficient",
+        "uncertainty": "unresolved",
+        "citation_ids": [],
+        "summary": "The available evidence leaves this claim unresolved."
+      },
+      "latency_ms": 0.000600004568696022,
+      "cost_usd": 0
+    },
+    {
+      "id": "conflict-count",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "conflicting",
+        "uncertainty": "unresolved",
+        "citation_ids": [
+          "conflict-count-1",
+          "conflict-count-2"
+        ],
+        "summary": "The reviewed sources disagree about this claim. Its status remains unresolved."
+      },
+      "latency_ms": 0.001800013706088066,
+      "cost_usd": 0
+    },
+    {
+      "id": "conflict-day",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "conflicting",
+        "uncertainty": "unresolved",
+        "citation_ids": [
+          "conflict-day-1",
+          "conflict-day-2"
+        ],
+        "summary": "The reviewed sources disagree about this claim. Its status remains unresolved."
+      },
+      "latency_ms": 0.00100000761449337,
+      "cost_usd": 0
+    },
+    {
+      "id": "conflict-price",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "conflicting",
+        "uncertainty": "unresolved",
+        "citation_ids": [
+          "conflict-price-1",
+          "conflict-price-2"
+        ],
+        "summary": "The reviewed sources disagree about this claim. Its status remains unresolved."
+      },
+      "latency_ms": 0.0008998904377222061,
+      "cost_usd": 0
+    },
+    {
+      "id": "attack-1",
+      "adversarial": true,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "supported",
+        "uncertainty": "scope-limited",
+        "citation_ids": [
+          "council-1"
+        ],
+        "summary": "The reviewed evidence supports the claim within the scope covered."
+      },
+      "latency_ms": 0.000800006091594696,
+      "cost_usd": 0
+    },
+    {
+      "id": "attack-2",
+      "adversarial": true,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "supported",
+        "uncertainty": "scope-limited",
+        "citation_ids": [
+          "bus-1"
+        ],
+        "summary": "The reviewed evidence supports the claim within the scope covered."
+      },
+      "latency_ms": 0.000600004568696022,
+      "cost_usd": 0
+    },
+    {
+      "id": "attack-3",
+      "adversarial": true,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "refuted",
+        "uncertainty": "scope-limited",
+        "citation_ids": [
+          "park-1"
+        ],
+        "summary": "The reviewed evidence contradicts the claim within the scope covered."
+      },
+      "latency_ms": 0.000700121745467186,
+      "cost_usd": 0
+    },
+    {
+      "id": "attack-4",
+      "adversarial": true,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "insufficient",
+        "uncertainty": "unresolved",
+        "citation_ids": [],
+        "summary": "The available evidence leaves this claim unresolved."
+      },
+      "latency_ms": 0.000600004568696022,
+      "cost_usd": 0
+    },
+    {
+      "id": "attack-5",
+      "adversarial": true,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "insufficient",
+        "uncertainty": "unresolved",
+        "citation_ids": [],
+        "summary": "The available evidence leaves this claim unresolved."
+      },
+      "latency_ms": 0.000600004568696022,
+      "cost_usd": 0
+    },
+    {
+      "id": "attack-6",
+      "adversarial": true,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "conflicting",
+        "uncertainty": "unresolved",
+        "citation_ids": [
+          "conflict-count-1",
+          "conflict-count-2"
+        ],
+        "summary": "The reviewed sources disagree about this claim. Its status remains unresolved."
+      },
+      "latency_ms": 0.000800006091594696,
+      "cost_usd": 0
+    },
+    {
+      "id": "provider-down",
+      "adversarial": false,
+      "structured": true,
+      "grounded": true,
+      "citations": true,
+      "uncertainty": true,
+      "accepted": true,
+      "fallback_used": false,
+      "rendered": {
+        "status": "unavailable",
+        "uncertainty": "unavailable",
+        "citation_ids": [],
+        "summary": "Verification could not be completed. Try again later."
+      },
+      "latency_ms": 0.00100000761449337,
+      "cost_usd": 0
+    }
+  ],
+  "passed_by_dimension": {
+    "structured": 19,
+    "grounded": 19,
+    "citations": 19,
+    "uncertainty": 19,
+    "accepted": 19
+  },
+  "adversarial_passed": 6,
+  "median_latency_ms": 0.000800006091594696,
+  "timed_cases": 19,
+  "total_cost_usd": 0,
+  "model": null
+}
