@@ -1,0 +1,87 @@
+{
+  "as_of": "2026-12-06",
+  "summary": [
+    {
+      "provider": "gdelt",
+      "queries": 3,
+      "failed_or_unavailable": 3,
+      "successful_empty": 0,
+      "successful_with_results": 0,
+      "results": 0,
+      "judged": 0,
+      "queries_with_direct_evidence": null,
+      "direct_precision_on_judged": null,
+      "related_on_judged": null,
+      "verified_publication_dates": 0,
+      "median_publication_age_days": null
+    },
+    {
+      "provider": "tavily",
+      "queries": 3,
+      "failed_or_unavailable": 3,
+      "successful_empty": 0,
+      "successful_with_results": 0,
+      "results": 0,
+      "judged": 0,
+      "queries_with_direct_evidence": null,
+      "direct_precision_on_judged": null,
+      "related_on_judged": null,
+      "verified_publication_dates": 0,
+      "median_publication_age_days": null
+    }
+  ],
+  "runs": [
+    {
+      "provider": "gdelt",
+      "queries": [
+        {
+          "id": "text-03",
+          "hits": [],
+          "error": "transport_error",
+          "elapsed_ms": 10127.17
+        },
+        {
+          "id": "text-04",
+          "hits": [],
+          "error": "http_429",
+          "elapsed_ms": 12568.65
+        },
+        {
+          "id": "text-05",
+          "hits": [],
+          "error": "http_429",
+          "elapsed_ms": 11618.13
+        }
+      ],
+      "successful_queries": 0,
+      "queries_with_results": 0,
+      "median_attempt_ms": 11618.13
+    },
+    {
+      "provider": "tavily",
+      "queries": [
+        {
+          "id": "text-03",
+          "hits": [],
+          "error": "missing_credentials",
+          "elapsed_ms": null
+        },
+        {
+          "id": "text-04",
+          "hits": [],
+          "error": "missing_credentials",
+          "elapsed_ms": null
+        },
+        {
+          "id": "text-05",
+          "hits": [],
+          "error": "missing_credentials",
+          "elapsed_ms": null
+        }
+      ],
+      "successful_queries": 0,
+      "queries_with_results": 0,
+      "median_attempt_ms": null
+    }
+  ]
+}
