@@ -1,0 +1,161 @@
+{
+  "candidate": "MoritzLaurer/deberta-v3-base-zeroshot-v1.1-all-33",
+  "revision": "613e8c52c33e2bc0677ada4ad760f693e5e0f581",
+  "device": "cpu",
+  "threads": 2,
+  "torch": "2.15.0",
+  "transformers": "4.57.6",
+  "hypotheses": [
+    "This passage concerns public governance or elections.",
+    "This passage concerns a topic outside public governance and elections."
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "task": "political",
+  "median_latency_ms": 307.83820000000003,
+  "quality": {
+    "examples": 20,
+    "accuracy": 0.75,
+    "macro_f1": 0.7493734335839599,
+    "labels": {
+      "false": {
+        "support": 8,
+        "false_positives": 5,
+        "false_negatives": 0,
+        "precision": 0.6153846153846154,
+        "recall": 1.0,
+        "f1": 0.761904761904762
+      },
+      "true": {
+        "support": 12,
+        "false_positives": 0,
+        "false_negatives": 5,
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "text-01",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 470.0092
+    },
+    {
+      "id": "text-02",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 338.8719
+    },
+    {
+      "id": "text-03",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 314.7852
+    },
+    {
+      "id": "text-04",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 334.6309
+    },
+    {
+      "id": "text-05",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 290.4214
+    },
+    {
+      "id": "text-06",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 278.7354
+    },
+    {
+      "id": "text-07",
+      "prediction": false,
+      "expected": true,
+      "latency_ms": 306.502
+    },
+    {
+      "id": "text-08",
+      "prediction": false,
+      "expected": true,
+      "latency_ms": 296.7701
+    },
+    {
+      "id": "text-09",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 282.0659
+    },
+    {
+      "id": "text-10",
+      "prediction": false,
+      "expected": true,
+      "latency_ms": 314.0047
+    },
+    {
+      "id": "text-11",
+      "prediction": false,
+      "expected": true,
+      "latency_ms": 316.5998
+    },
+    {
+      "id": "text-12",
+      "prediction": false,
+      "expected": true,
+      "latency_ms": 305.621
+    },
+    {
+      "id": "text-13",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 395.1005
+    },
+    {
+      "id": "text-14",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 351.8061
+    },
+    {
+      "id": "text-15",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 292.5148
+    },
+    {
+      "id": "text-16",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 287.4458
+    },
+    {
+      "id": "text-17",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 309.1744
+    },
+    {
+      "id": "text-18",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 292.4811
+    },
+    {
+      "id": "text-19",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 296.9217
+    },
+    {
+      "id": "text-20",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 376.2742
+    }
+  ]
+}
