@@ -18,7 +18,8 @@ jobs:
           python-version: '3.11'
           cache: pip
           cache-dependency-path: backend/requirements*.txt
-      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m pip install -r backend/requirements-production.txt "httpx>=0.28,<1"
+      - run: python -m pip check
       - run: python -m unittest discover -s backend/tests -p 'Test*.py' -v
       - run: python -m unittest discover -s ai -p 'Test*.py' -v
 
@@ -31,12 +32,48 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
-        working-directory: frontend
-      - run: npm run lint
-        working-directory: frontend
-      - run: npm run build
-        working-directory: frontend
-      - run: npm run test --if-present
-        working-directory: frontend
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run lint
+      - run: npm --prefix frontend test
       - run: node --test extension/tests/*.test.cjs
+      - name: Verify production site and extension builds
+        env:
+          CLEARVOTE_API_URL: https://api.clearvote.example/analyze
+        run: |
+          npm --prefix frontend run build
+          npm --prefix frontend run build:extension
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install -r backend/requirements-production.txt
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run build -- --mode testing
+      - run: npm --prefix frontend run build:extension -- --mode testing
+      - name: Install browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/clearvote-browser" playwright@1.65.2
+          node "$RUNNER_TEMP/clearvote-browser/node_modules/playwright/cli.js" install --with-deps chromium --no-shell
+      - name: Run packaged extension against fixture-backed evidence endpoint
+        env:
+          CLEARVOTE_BROWSER_FIXTURES: "1"
+          CLEARVOTE_ENABLE_MOCK_ANALYSIS: "0"
+        run: |
+          python -m uvicorn backend.tests.BrowserFixture:app --host 127.0.0.1 --port 8000 --no-access-log &
+          server_pid=$!
+          npm --prefix frontend run preview -- --mode testing --host 127.0.0.1 --port 5173 --strictPort &
+          frontend_pid=$!
+          trap 'kill "$server_pid" "$frontend_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/browser-fixture
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:5173 > /dev/null
+          CLEARVOTE_PLAYWRIGHT_MODULE="$RUNNER_TEMP/clearvote-browser/node_modules/playwright" \
+            node --test frontend/tests/browser/*.test.cjs

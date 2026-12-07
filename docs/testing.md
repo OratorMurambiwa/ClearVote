@@ -19,7 +19,7 @@ python -m unittest discover -s backend/tests -p 'Test*.py' -v
 python -m unittest discover -s ai -p 'Test*.py' -v
 npm --prefix frontend ci
 npm --prefix frontend run lint
-npm --prefix frontend run build
+npm --prefix frontend run build -- --mode testing
 npm --prefix frontend run test --if-present
 node --test extension/tests/*.test.cjs
 ```
@@ -27,3 +27,8 @@ node --test extension/tests/*.test.cjs
 The workflow runs for pull requests and pushes to main with read-only repository
 permissions. It needs no provider credentials. The manifest smoke test checks
 packaging references. Verify browser interactions separately in Chrome.
+
+Use the [fixture demo](demo.md) and [local development](local-development.md)
+for the packaged extension and website tests. CI builds both production
+packages with a non-live HTTPS fixture endpoint, then uses a separate
+testing build for Chromium. No job requires provider credentials.

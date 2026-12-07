@@ -16,6 +16,21 @@ const cases = [
     ["The fictional court issued a public ruling.", "Verification unavailable"],
 ];
 
+async function minimum_contrast(page, pairs) {
+    return page.evaluate((selectors) => {
+        function luminance(rgb) {
+            const values = rgb.match(/\d+/g).slice(0, 3).map(Number).map(v => v / 255);
+            const linear = values.map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+            return linear[0] * .2126 + linear[1] * .7152 + linear[2] * .0722;
+        }
+        return Math.min(...selectors.map(([text, surface]) => {
+            const a = luminance(getComputedStyle(document.querySelector(text)).color);
+            const b = luminance(getComputedStyle(document.querySelector(surface)).backgroundColor);
+            return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+        }));
+    }, pairs);
+}
+
 test("packaged extension exercises all seven states through the evidence endpoint", { timeout: 60000 }, async () => {
     const health = await fetch(origin + "/browser-fixture");
     assert.equal(health.status, 200, "Start the explicitly enabled browser fixture app.");
@@ -60,6 +75,7 @@ test("packaged extension exercises all seven states through the evidence endpoin
             await load_article(text);
             await press_popup("Analyze");
             await popup.getByText(label, { exact: true }).waitFor();
+            await popup.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Analysis status");
             if (text === claim) {
                 await article.locator("[data-clearvote-warning]").waitFor();
                 await article.keyboard.press("Tab");
@@ -74,10 +90,15 @@ test("packaged extension exercises all seven states through the evidence endpoin
                 await results.setViewportSize({ width: 320, height: 720 });
                 assert.ok(await results.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
                 await results.emulateMedia({ colorScheme: "light" });
+                const colors = [[".clearvote-source-link", ".clearvote-source-card"],
+                    [".clearvote-label", "body"],
+                    [".clearvote-status-badge", ".clearvote-status-badge"]];
+                assert.ok(await minimum_contrast(results, colors) >= 4.5);
                 const light = await results.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor);
                 await results.emulateMedia({ colorScheme: "dark" });
                 const dark = await results.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor);
                 assert.notEqual(light, dark);
+                assert.ok(await minimum_contrast(results, colors) >= 4.5);
                 await results.keyboard.press("Tab");
                 assert.equal(await link.evaluate((element) => element === document.activeElement), true);
                 assert.equal(new URL(results.url()).search, "");
@@ -96,6 +117,21 @@ test("packaged extension exercises all seven states through the evidence endpoin
             await press_popup("Dismiss");
             assert.equal(await popup.getByRole("button", { name: "Learn More" }).count(), 0);
         }
+
+        const private_path = origin + "/%70rivate/fixture";
+        await article.route(private_path, route => route.fulfill({
+            contentType: "text/html", body: `<article><p>${claim}</p></article>`,
+        }));
+        await article.goto(private_path);
+        await article.bringToFront();
+        let private_requests = 0;
+        const observe = request => { if (request.url() === origin + "/analyze") private_requests++; };
+        popup.on("request", observe);
+        await press_popup("Analyze");
+        await popup.getByRole("alert").getByText("No readable article passage was found on this page.").waitFor();
+        popup.off("request", observe);
+        assert.equal(private_requests, 0);
+        await press_popup("Dismiss");
 
         await load_article(claim);
         await popup.route(origin + "/analyze", (route) => route.abort("failed"), { times: 1 });

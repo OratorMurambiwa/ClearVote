@@ -26,7 +26,7 @@ export default function App() {
     }
 
     return (
-        <>
+        <main>
             <section className="clearvote-results clearvote-public-analysis" aria-labelledby="public-title">
                 <h1 id="public-title">ClearVote</h1>
                 <form onSubmit={submit} className="clearvote-public-form">
@@ -37,7 +37,7 @@ export default function App() {
                     <Button type="submit" disabled={loading || !text.trim()}>Analyze</Button>
                 </form>
             </section>
-            {state && <ResultsDetails state={state} />}
-        </>
+            {state && <ResultsDetails state={state} embedded />}
+        </main>
     );
 }
