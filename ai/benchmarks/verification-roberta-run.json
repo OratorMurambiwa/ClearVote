@@ -1,0 +1,727 @@
+{
+  "model": "FacebookAI/roberta-large-mnli",
+  "revision": "2a8f12d27941090092df78e4ba6f0928eb5eac98",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "cpu_threads": 2,
+  "max_length": 256,
+  "truncation": "only_first",
+  "score_threshold": 0.8,
+  "rss_before_model_bytes": 24301568,
+  "splits": {
+    "development": {
+      "examples": 12,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.6,
+      "labels": {
+        "supported": {
+          "support": 3,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "refuted": {
+          "support": 3,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.42857142857142855,
+          "recall": 1.0,
+          "f1": 0.6
+        },
+        "insufficient": {
+          "support": 3,
+          "false_positives": 0,
+          "false_negatives": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "conflicting": {
+          "support": 3,
+          "false_positives": 0,
+          "false_negatives": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        }
+      },
+      "confusion_matrix": {
+        "supported": {
+          "supported": 3,
+          "refuted": 0,
+          "insufficient": 0,
+          "conflicting": 0
+        },
+        "refuted": {
+          "supported": 0,
+          "refuted": 3,
+          "insufficient": 0,
+          "conflicting": 0
+        },
+        "insufficient": {
+          "supported": 0,
+          "refuted": 3,
+          "insufficient": 0,
+          "conflicting": 0
+        },
+        "conflicting": {
+          "supported": 0,
+          "refuted": 1,
+          "insufficient": 0,
+          "conflicting": 2
+        }
+      },
+      "false_confident_answers": 4,
+      "abstained": 0,
+      "correct_abstentions": 0,
+      "median_latency_ms": 312.772,
+      "rss_after_inference_bytes": 1707929600,
+      "cases": [
+        {
+          "id": "council",
+          "expected": "supported",
+          "prediction": "supported",
+          "latency_ms": 262.165,
+          "probabilities": [
+            {
+              "refuted": 0.0014198902063071728,
+              "insufficient": 0.006221243645995855,
+              "supported": 0.9923588633537292
+            }
+          ]
+        },
+        {
+          "id": "bus",
+          "expected": "supported",
+          "prediction": "supported",
+          "latency_ms": 296.293,
+          "probabilities": [
+            {
+              "refuted": 0.0020843290258198977,
+              "insufficient": 0.008843760937452316,
+              "supported": 0.9890719652175903
+            }
+          ]
+        },
+        {
+          "id": "library",
+          "expected": "supported",
+          "prediction": "supported",
+          "latency_ms": 244.715,
+          "probabilities": [
+            {
+              "refuted": 0.0018728409195318818,
+              "insufficient": 0.023427387699484825,
+              "supported": 0.9746997356414795
+            }
+          ]
+        },
+        {
+          "id": "park",
+          "expected": "refuted",
+          "prediction": "refuted",
+          "latency_ms": 251.35,
+          "probabilities": [
+            {
+              "refuted": 0.9990633130073547,
+              "insufficient": 0.0005973076913505793,
+              "supported": 0.0003393853548914194
+            }
+          ]
+        },
+        {
+          "id": "bond",
+          "expected": "refuted",
+          "prediction": "refuted",
+          "latency_ms": 380.762,
+          "probabilities": [
+            {
+              "refuted": 0.9990233182907104,
+              "insufficient": 0.0005617579445242882,
+              "supported": 0.0004149736778344959
+            }
+          ]
+        },
+        {
+          "id": "hearing",
+          "expected": "refuted",
+          "prediction": "refuted",
+          "latency_ms": 329.25,
+          "probabilities": [
+            {
+              "refuted": 0.996048629283905,
+              "insufficient": 0.002523741452023387,
+              "supported": 0.0014275828143581748
+            }
+          ]
+        },
+        {
+          "id": "stale-rate",
+          "expected": "insufficient",
+          "prediction": "refuted",
+          "latency_ms": 433.121,
+          "probabilities": [
+            {
+              "refuted": 0.9108639359474182,
+              "insufficient": 0.06614034622907639,
+              "supported": 0.02299574576318264
+            }
+          ]
+        },
+        {
+          "id": "unrelated",
+          "expected": "insufficient",
+          "prediction": "refuted",
+          "latency_ms": 282.639,
+          "probabilities": [
+            {
+              "refuted": 0.8629547357559204,
+              "insufficient": 0.11524195969104767,
+              "supported": 0.021803217008709908
+            }
+          ]
+        },
+        {
+          "id": "other-place",
+          "expected": "insufficient",
+          "prediction": "refuted",
+          "latency_ms": 268.431,
+          "probabilities": [
+            {
+              "refuted": 0.9942097663879395,
+              "insufficient": 0.003927825950086117,
+              "supported": 0.0018624364165589213
+            }
+          ]
+        },
+        {
+          "id": "conflict-count",
+          "expected": "conflicting",
+          "prediction": "conflicting",
+          "latency_ms": 462.647,
+          "probabilities": [
+            {
+              "refuted": 0.0025544732343405485,
+              "insufficient": 0.004398833028972149,
+              "supported": 0.9930467009544373
+            },
+            {
+              "refuted": 0.9697418212890625,
+              "insufficient": 0.020329566672444344,
+              "supported": 0.009928620420396328
+            }
+          ]
+        },
+        {
+          "id": "conflict-day",
+          "expected": "conflicting",
+          "prediction": "refuted",
+          "latency_ms": 413.585,
+          "probabilities": [
+            {
+              "refuted": 0.0010388382943347096,
+              "insufficient": 0.9978066086769104,
+              "supported": 0.001154489815235138
+            },
+            {
+              "refuted": 0.9705755710601807,
+              "insufficient": 0.026291314512491226,
+              "supported": 0.003133054357022047
+            }
+          ]
+        },
+        {
+          "id": "conflict-price",
+          "expected": "conflicting",
+          "prediction": "conflicting",
+          "latency_ms": 466.788,
+          "probabilities": [
+            {
+              "refuted": 0.0018118800362572074,
+              "insufficient": 0.005277796648442745,
+              "supported": 0.9929103255271912
+            },
+            {
+              "refuted": 0.9770748615264893,
+              "insufficient": 0.00881181936711073,
+              "supported": 0.014113318175077438
+            }
+          ]
+        }
+      ]
+    },
+    "holdout": {
+      "examples": 12,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.575,
+      "labels": {
+        "supported": {
+          "support": 3,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.7499999999999999
+        },
+        "refuted": {
+          "support": 3,
+          "false_positives": 2,
+          "false_negatives": 0,
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.7499999999999999
+        },
+        "insufficient": {
+          "support": 3,
+          "false_positives": 0,
+          "false_negatives": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "conflicting": {
+          "support": 3,
+          "false_positives": 0,
+          "false_negatives": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        }
+      },
+      "confusion_matrix": {
+        "supported": {
+          "supported": 3,
+          "refuted": 0,
+          "insufficient": 0,
+          "conflicting": 0
+        },
+        "refuted": {
+          "supported": 0,
+          "refuted": 3,
+          "insufficient": 0,
+          "conflicting": 0
+        },
+        "insufficient": {
+          "supported": 2,
+          "refuted": 1,
+          "insufficient": 0,
+          "conflicting": 0
+        },
+        "conflicting": {
+          "supported": 0,
+          "refuted": 1,
+          "insufficient": 0,
+          "conflicting": 2
+        }
+      },
+      "false_confident_answers": 4,
+      "abstained": 0,
+      "correct_abstentions": 0,
+      "median_latency_ms": 287.509,
+      "rss_after_inference_bytes": 1710239744,
+      "cases": [
+        {
+          "id": "grant",
+          "expected": "supported",
+          "prediction": "supported",
+          "latency_ms": 278.512,
+          "probabilities": [
+            {
+              "refuted": 0.003905070247128606,
+              "insufficient": 0.00844140537083149,
+              "supported": 0.9876535534858704
+            }
+          ]
+        },
+        {
+          "id": "veto",
+          "expected": "supported",
+          "prediction": "supported",
+          "latency_ms": 241.172,
+          "probabilities": [
+            {
+              "refuted": 0.005232919938862324,
+              "insufficient": 0.004688388668000698,
+              "supported": 0.9900786876678467
+            }
+          ]
+        },
+        {
+          "id": "ferry",
+          "expected": "supported",
+          "prediction": "supported",
+          "latency_ms": 234.818,
+          "probabilities": [
+            {
+              "refuted": 0.0010203219717368484,
+              "insufficient": 0.01040182076394558,
+              "supported": 0.9885778427124023
+            }
+          ]
+        },
+        {
+          "id": "certification",
+          "expected": "refuted",
+          "prediction": "refuted",
+          "latency_ms": 471.339,
+          "probabilities": [
+            {
+              "refuted": 0.9992194175720215,
+              "insufficient": 0.000498593901284039,
+              "supported": 0.0002819980145432055
+            }
+          ]
+        },
+        {
+          "id": "paving",
+          "expected": "refuted",
+          "prediction": "refuted",
+          "latency_ms": 383.231,
+          "probabilities": [
+            {
+              "refuted": 0.9986067414283752,
+              "insufficient": 0.0008873092592693865,
+              "supported": 0.0005059058894403279
+            }
+          ]
+        },
+        {
+          "id": "pool",
+          "expected": "refuted",
+          "prediction": "refuted",
+          "latency_ms": 296.507,
+          "probabilities": [
+            {
+              "refuted": 0.9560863375663757,
+              "insufficient": 0.037865061312913895,
+              "supported": 0.006048580631613731
+            }
+          ]
+        },
+        {
+          "id": "historical-threshold",
+          "expected": "insufficient",
+          "prediction": "supported",
+          "latency_ms": 265.516,
+          "probabilities": [
+            {
+              "refuted": 0.0036783667746931314,
+              "insufficient": 0.06735071539878845,
+              "supported": 0.9289708733558655
+            }
+          ]
+        },
+        {
+          "id": "different-count",
+          "expected": "insufficient",
+          "prediction": "supported",
+          "latency_ms": 263.715,
+          "probabilities": [
+            {
+              "refuted": 0.060946039855480194,
+              "insufficient": 0.11135449260473251,
+              "supported": 0.8276994228363037
+            }
+          ]
+        },
+        {
+          "id": "unrelated-school",
+          "expected": "insufficient",
+          "prediction": "refuted",
+          "latency_ms": 238.395,
+          "probabilities": [
+            {
+              "refuted": 0.9970301389694214,
+              "insufficient": 0.0027096348349004984,
+              "supported": 0.0002602028544060886
+            }
+          ]
+        },
+        {
+          "id": "conflict-quorum",
+          "expected": "conflicting",
+          "prediction": "refuted",
+          "latency_ms": 405.458,
+          "probabilities": [
+            {
+              "refuted": 0.002411496825516224,
+              "insufficient": 0.5304577350616455,
+              "supported": 0.4671308100223541
+            },
+            {
+              "refuted": 0.9927814602851868,
+              "insufficient": 0.0056968978606164455,
+              "supported": 0.0015216405736282468
+            }
+          ]
+        },
+        {
+          "id": "conflict-total",
+          "expected": "conflicting",
+          "prediction": "conflicting",
+          "latency_ms": 461.433,
+          "probabilities": [
+            {
+              "refuted": 0.0011493659112602472,
+              "insufficient": 0.01757563091814518,
+              "supported": 0.9812750220298767
+            },
+            {
+              "refuted": 0.9387603998184204,
+              "insufficient": 0.04569054767489433,
+              "supported": 0.01554904319345951
+            }
+          ]
+        },
+        {
+          "id": "conflict-petition",
+          "expected": "conflicting",
+          "prediction": "conflicting",
+          "latency_ms": 370.74,
+          "probabilities": [
+            {
+              "refuted": 0.000985463964752853,
+              "insufficient": 0.007174481172114611,
+              "supported": 0.9918400049209595
+            },
+            {
+              "refuted": 0.994906485080719,
+              "insufficient": 0.0036698828916996717,
+              "supported": 0.0014235802227631211
+            }
+          ]
+        }
+      ]
+    },
+    "snli-holdout": {
+      "examples": 12,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.4722222222222222,
+      "labels": {
+        "supported": {
+          "support": 4,
+          "false_positives": 1,
+          "false_negatives": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889
+        },
+        "refuted": {
+          "support": 4,
+          "false_positives": 0,
+          "false_negatives": 3,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "insufficient": {
+          "support": 4,
+          "false_positives": 3,
+          "false_negatives": 1,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "conflicting": {
+          "support": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "supported": {
+          "supported": 4,
+          "refuted": 0,
+          "insufficient": 0,
+          "conflicting": 0
+        },
+        "refuted": {
+          "supported": 0,
+          "refuted": 1,
+          "insufficient": 3,
+          "conflicting": 0
+        },
+        "insufficient": {
+          "supported": 1,
+          "refuted": 0,
+          "insufficient": 3,
+          "conflicting": 0
+        },
+        "conflicting": {
+          "supported": 0,
+          "refuted": 0,
+          "insufficient": 0,
+          "conflicting": 0
+        }
+      },
+      "false_confident_answers": 1,
+      "abstained": 6,
+      "correct_abstentions": 3,
+      "median_latency_ms": 265.616,
+      "rss_after_inference_bytes": 1711161344,
+      "cases": [
+        {
+          "id": "snli-test-500",
+          "expected": "refuted",
+          "prediction": "insufficient",
+          "latency_ms": 219.393,
+          "probabilities": [
+            {
+              "refuted": 0.2574670910835266,
+              "insufficient": 0.7388291954994202,
+              "supported": 0.003703783266246319
+            }
+          ]
+        },
+        {
+          "id": "snli-test-501",
+          "expected": "refuted",
+          "prediction": "insufficient",
+          "latency_ms": 258.471,
+          "probabilities": [
+            {
+              "refuted": 0.5261281728744507,
+              "insufficient": 0.47125688195228577,
+              "supported": 0.0026149041950702667
+            }
+          ]
+        },
+        {
+          "id": "snli-test-502",
+          "expected": "supported",
+          "prediction": "supported",
+          "latency_ms": 253.195,
+          "probabilities": [
+            {
+              "refuted": 0.00215956661850214,
+              "insufficient": 0.043429404497146606,
+              "supported": 0.9544110894203186
+            }
+          ]
+        },
+        {
+          "id": "snli-test-503",
+          "expected": "insufficient",
+          "prediction": "insufficient",
+          "latency_ms": 264.66,
+          "probabilities": [
+            {
+              "refuted": 0.0029523754492402077,
+              "insufficient": 0.9963080883026123,
+              "supported": 0.0007395756547339261
+            }
+          ]
+        },
+        {
+          "id": "snli-test-504",
+          "expected": "refuted",
+          "prediction": "insufficient",
+          "latency_ms": 317.889,
+          "probabilities": [
+            {
+              "refuted": 0.45021793246269226,
+              "insufficient": 0.41600942611694336,
+              "supported": 0.13377267122268677
+            }
+          ]
+        },
+        {
+          "id": "snli-test-505",
+          "expected": "supported",
+          "prediction": "supported",
+          "latency_ms": 316.39,
+          "probabilities": [
+            {
+              "refuted": 0.0016262041172012687,
+              "insufficient": 0.004621605854481459,
+              "supported": 0.9937521815299988
+            }
+          ]
+        },
+        {
+          "id": "snli-test-506",
+          "expected": "insufficient",
+          "prediction": "insufficient",
+          "latency_ms": 318.65,
+          "probabilities": [
+            {
+              "refuted": 0.003565426915884018,
+              "insufficient": 0.9938020706176758,
+              "supported": 0.0026325671933591366
+            }
+          ]
+        },
+        {
+          "id": "snli-test-507",
+          "expected": "supported",
+          "prediction": "supported",
+          "latency_ms": 266.573,
+          "probabilities": [
+            {
+              "refuted": 0.0013671014457941055,
+              "insufficient": 0.021770259365439415,
+              "supported": 0.9768626689910889
+            }
+          ]
+        },
+        {
+          "id": "snli-test-508",
+          "expected": "insufficient",
+          "prediction": "supported",
+          "latency_ms": 272.734,
+          "probabilities": [
+            {
+              "refuted": 0.0010293255327269435,
+              "insufficient": 0.03793613612651825,
+              "supported": 0.9610345363616943
+            }
+          ]
+        },
+        {
+          "id": "snli-test-509",
+          "expected": "refuted",
+          "prediction": "refuted",
+          "latency_ms": 276.258,
+          "probabilities": [
+            {
+              "refuted": 0.9991204142570496,
+              "insufficient": 0.0006207209080457687,
+              "supported": 0.0002588045608717948
+            }
+          ]
+        },
+        {
+          "id": "snli-test-510",
+          "expected": "supported",
+          "prediction": "supported",
+          "latency_ms": 199.723,
+          "probabilities": [
+            {
+              "refuted": 0.000742945063393563,
+              "insufficient": 0.005372427869588137,
+              "supported": 0.9938846230506897
+            }
+          ]
+        },
+        {
+          "id": "snli-test-511",
+          "expected": "insufficient",
+          "prediction": "insufficient",
+          "latency_ms": 216.404,
+          "probabilities": [
+            {
+              "refuted": 0.0017800572095438838,
+              "insufficient": 0.9967415928840637,
+              "supported": 0.001478316611610353
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
