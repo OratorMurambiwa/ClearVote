@@ -10,8 +10,8 @@ go through review at any point. Its original commits remain intact.
 | 2 | #61 after #60; #64 after #62; #69, #71, #72, #76 after #63; #78 after #68 | Retarget after the named prerequisite is on main and inspect changed files. #61 inherits the backend documentation overlap. |
 | 3 | #65 after #64; #70 after #69 and #68; #73 after #71; #74 and #75 after #76; #80 after #78 and #79 | #70 runs Google collection only when the adapter is present. #80 contains the two retrieval branches. Wait for both before retargeting. |
 | 4 | #66 after #65; #67 after #66; #81 after #80; #82 after #81 and #61 | #66 has an extension README conflict against #57, inherited by #67. Keep the package build and reload steps. #82 already reconciles the backend README in its combined stack. |
-| 5 | #45 deployment after #82; #46 environment configuration after #67 | #46 already incorporates current main and replaces the stale shell-only load instructions. Verify both release build modes and API endpoint injection. |
-| 6 | #47 after #45 and #46; #48 after #47 and #59 | These PRs pull both predecessor branches into their ancestry. Do not retarget early or merge a combined leaf to skip prerequisite review. |
+| 5 | [Deployment #85](https://github.com/OratorMurambiwa/ClearVote/pull/85) after #82; [environment #87](https://github.com/OratorMurambiwa/ClearVote/pull/87) after #67 | #46 already incorporates current main and replaces the stale shell-only load instructions. Verify both release build modes and API endpoint injection. |
+| 6 | [Integration #86](https://github.com/OratorMurambiwa/ClearVote/pull/86) after #85 and #87; the final audit after #86 and #59 | These PRs pull both predecessor branches into their ancestry. Do not retarget early or merge a combined leaf to skip prerequisite review. |
 
 Direct-to-main `git merge-tree --write-tree` checks found content conflicts
 on #60/#61 and #66/#67 in the two README files listed above. Other inspected
