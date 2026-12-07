@@ -1,4 +1,4 @@
-import { parse_result } from "./AnalyzeResult.ts";
+import { is_mock_result, parse_result } from "./AnalyzeResult.ts";
 import type { AnalysisState } from "./AnalyzeResult.ts";
 
 const ERROR_MESSAGES = {
@@ -10,6 +10,7 @@ const ERROR_MESSAGES = {
 
 interface AnalyzeOptions {
     endpoint: string;
+    allow_mock?: boolean;
     signal?: AbortSignal;
     on_loading?: (state: Extract<AnalysisState, { kind: "loading" }>) => void;
     fetcher?: typeof fetch;
@@ -17,7 +18,7 @@ interface AnalyzeOptions {
 
 export async function analyze_text(
     text: string,
-    { endpoint, signal, on_loading, fetcher = fetch }: AnalyzeOptions,
+    { endpoint, allow_mock = false, signal, on_loading, fetcher = fetch }: AnalyzeOptions,
 ): Promise<AnalysisState> {
     const passage = text.trim().replace(/\s+/gu, " ");
     if (!passage) {
@@ -39,7 +40,13 @@ export async function analyze_text(
             redirect: "error",
         });
         const payload: unknown = await response.json().catch(() => null);
-        if (response.ok) return parse_result(payload);
+        if (response.ok) {
+            const state = parse_result(payload);
+            if (!allow_mock && "result" in state && is_mock_result(state.result)) {
+                return { kind: "error", message: "The backend returned development data." };
+            }
+            return state;
+        }
 
         const code = payload && typeof payload === "object" && "error" in payload
             ? payload.error
