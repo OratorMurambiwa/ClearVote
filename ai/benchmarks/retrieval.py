@@ -8,7 +8,7 @@ from statistics import median
 from time import perf_counter, sleep
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from ai.evaluation.score import DATA_DIR, read_rows
 
@@ -17,9 +17,16 @@ PROVIDERS = ("gdelt", "tavily")
 MAX_BODY = 512_000
 
 
+class NoRedirects(HTTPRedirectHandler):
+    """Keep provider credentials attached only to the configured endpoint."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def request_json(request):
     """Read a bounded JSON response with a transport timeout."""
-    with urlopen(request, timeout=10) as response:
+    with build_opener(NoRedirects()).open(request, timeout=10) as response:
         body = response.read(MAX_BODY + 1)
     if len(body) > MAX_BODY:
         raise ValueError("oversized response")

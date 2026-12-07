@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from ai.benchmarks.retrieval import measure, normalize
+from ai.benchmarks.retrieval import NoRedirects, measure, normalize
 
 
 class TestRetrievalBenchmark(unittest.TestCase):
@@ -23,3 +23,8 @@ class TestRetrievalBenchmark(unittest.TestCase):
         self.assertEqual(report["queries_with_results"], 0)
         self.assertIsNone(report["queries"][0]["error"])
         self.assertEqual(report["queries"][1]["error"], "missing_credentials")
+
+    def test_redirects_do_not_forward_provider_requests(self):
+        self.assertIsNone(NoRedirects().redirect_request(
+            None, None, 302, "moved", {}, "https://other.example/",
+        ))
