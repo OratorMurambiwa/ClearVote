@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from ai.benchmarks.classifier import load_model, measure, write_report
+from ai.benchmarks.political import entailment_id
 from ai.evaluation.score import DATA_DIR, read_rows
 
 MODELS = {
@@ -30,6 +31,21 @@ def check_worthy_id(labels):
 def predictor(candidate):
     if candidate == "lexical":
         return lexical, {"candidate": "factual-marker-control", "revision": "v1", "device": "cpu"}
+    if candidate == "bart":
+        model = "facebook/bart-large-mnli"
+        revision = "d7645e127eaf1aefc7862fd59a17a5aa8558b8ce"
+        infer, labels, metadata = load_model(model, revision=revision)
+        entailment = entailment_id(labels)
+        hypotheses = [
+            "This passage makes a factual assertion that could be checked.",
+            "This passage expresses an opinion, a question, or a prediction.",
+        ]
+
+        def predict(text):
+            logits = infer([text, text], hypotheses)
+            return bool(logits[0, entailment] > logits[1, entailment])
+
+        return predict, {**metadata, "hypotheses": hypotheses}
     model, revision = MODELS[candidate]
     infer, labels, metadata = load_model(model, revision=revision, use_safetensors=False)
     positive = check_worthy_id(labels)
@@ -38,7 +54,7 @@ def predictor(candidate):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--candidate", required=True, choices=("lexical", *MODELS))
+    parser.add_argument("--candidate", required=True, choices=("lexical", "bart", *MODELS))
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     report = measure("check_worthy", *predictor(args.candidate))

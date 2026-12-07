@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import Mock, patch
 
 from ai.benchmarks.check_worthy import check_worthy_id, lexical, predictor
 from ai.benchmarks.classifier import measure
@@ -19,3 +20,10 @@ class TestCheckWorthyBenchmark(unittest.TestCase):
         result = measure("check_worthy", *predictor("lexical"))
         self.assertEqual(result["quality"]["examples"], 20)
         self.assertIn("false_positives", result["quality"]["labels"]["true"])
+
+    def test_bart_uses_the_same_input_for_both_hypotheses(self):
+        infer = Mock(return_value={(0, 2): 4.0, (1, 2): 1.0})
+        with patch("ai.benchmarks.check_worthy.load_model", return_value=(infer, {2: "entailment"}, {})):
+            predict, metadata = predictor("bart")
+        self.assertTrue(predict("A claim."))
+        infer.assert_called_once_with(["A claim.", "A claim."], metadata["hypotheses"])
