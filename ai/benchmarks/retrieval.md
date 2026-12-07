@@ -29,3 +29,15 @@ Tavily was skipped because no authorized key was configured. Coverage and
 relevance are unmeasured for both providers. The raw availability report is
 in [retrieval-run.json](retrieval-run.json). GDELT's rate limiting warrants a
 repeat with a lower request cadence before making a provider choice.
+
+## Published limits and pricing
+
+| Provider | Request limits | Incremental provider cost |
+| --- | --- | --- |
+| GDELT | Public endpoint. The observed HTTP 429 responses do not establish an account-specific quota. | No account or billing key was needed for this public probe. |
+| Tavily | Published standard limits are 100 requests/minute for development keys and 1,000 for production keys. Account limits may differ. | One credit per basic search. The published pay-as-you-go rate is US $0.008 per credit, so this three-query run would use 3 credits or approximately US $0.024 on that plan. |
+
+Pricing and limits were checked on December 6, 2026. No Tavily credits were used in this run.
+
+- [Tavily rate limits](https://help.tavily.com/articles/3240802908-rate-limits)
+- [Tavily pricing](https://www.tavily.com/pricing)
