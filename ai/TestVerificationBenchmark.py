@@ -28,3 +28,12 @@ class TestVerificationBenchmark(unittest.TestCase):
             self.assertEqual({r["expected"] for r in rows.values()}, set(LABELS))
         self.assertFalse(development.keys() & holdout.keys())
         self.assertFalse({r["group"] for r in development.values()} & {r["group"] for r in holdout.values()})
+
+    def test_public_holdout_retains_row_indices_and_class_coverage(self):
+        rows = read_rows(FIXTURES / "snli-holdout.jsonl")
+        self.assertEqual(len(rows), 12)
+        for label in ("supported", "refuted", "insufficient"):
+            self.assertEqual(sum(row["expected"] == label for row in rows.values()), 4)
+        for key, row in rows.items():
+            self.assertEqual(key, f'snli-test-{row["source_row"]}')
+            self.assertEqual(len(row["evidence"]), 1)
