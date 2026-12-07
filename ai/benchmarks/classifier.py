@@ -10,13 +10,15 @@ from ai.evaluation.metrics import classification
 from ai.evaluation.score import DATA_DIR, read_rows
 
 
-def load_model(model_id):
-    """Load published safe weights and record the resolved model revision."""
+def load_model(model_id, *, revision=None, use_safetensors=True):
+    """Load model weights without remote model code and record the revision."""
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     torch.set_num_threads(2)
-    model = AutoModelForSequenceClassification.from_pretrained(model_id, use_safetensors=True)
+    model = AutoModelForSequenceClassification.from_pretrained(
+        model_id, revision=revision, use_safetensors=use_safetensors, weights_only=True,
+    )
     tokenizer = AutoTokenizer.from_pretrained(model_id, revision=model.config._commit_hash)
 
     def infer(text, hypotheses=None):

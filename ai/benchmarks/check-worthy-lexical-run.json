@@ -1,0 +1,175 @@
+{
+  "candidate": "factual-marker-control",
+  "revision": "v1",
+  "device": "cpu",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "task": "check_worthy",
+  "median_latency_ms": 0.0049,
+  "quality": {
+    "examples": 20,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "labels": {
+      "false": {
+        "support": 9,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "true": {
+        "support": 11,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "text-01",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.0222,
+      "selected_passage": "The U.S. president is chosen by a national popular vote."
+    },
+    {
+      "id": "text-02",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 0.0035,
+      "selected_passage": null
+    },
+    {
+      "id": "text-03",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.0065,
+      "selected_passage": "Electoral vote totals determine the winner of the U.S. presidential election."
+    },
+    {
+      "id": "text-04",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.0102,
+      "selected_passage": "If no candidate wins an electoral majority, the House selects the president from the top three electoral vote recipients."
+    },
+    {
+      "id": "text-05",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.0044,
+      "selected_passage": "The Senate picks the president during a contingent election."
+    },
+    {
+      "id": "text-06",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 0.0003,
+      "selected_passage": null
+    },
+    {
+      "id": "text-07",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.0094,
+      "selected_passage": "The fictional town council approved the budget by a vote of 6\u20131."
+    },
+    {
+      "id": "text-08",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 0.0067,
+      "selected_passage": null
+    },
+    {
+      "id": "text-09",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 0.002,
+      "selected_passage": null
+    },
+    {
+      "id": "text-10",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.0054,
+      "selected_passage": "The fictional council approved a budget of $8 million for 2024."
+    },
+    {
+      "id": "text-11",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.0051,
+      "selected_passage": "The fictional school board voted to revise its bus routes."
+    },
+    {
+      "id": "text-12",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 0.0067,
+      "selected_passage": null
+    },
+    {
+      "id": "text-13",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.0044,
+      "selected_passage": "Our club won the championship election for team captain."
+    },
+    {
+      "id": "text-14",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.009,
+      "selected_passage": "The fictional basketball team won 92\u201388 on Friday."
+    },
+    {
+      "id": "text-15",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 0.0018,
+      "selected_passage": null
+    },
+    {
+      "id": "text-16",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 0.0046,
+      "selected_passage": null
+    },
+    {
+      "id": "text-17",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.0052,
+      "selected_passage": "This fictional book club voted to read two novels in June."
+    },
+    {
+      "id": "text-18",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 0.0009,
+      "selected_passage": null
+    },
+    {
+      "id": "text-19",
+      "prediction": true,
+      "expected": true,
+      "latency_ms": 0.0047,
+      "selected_passage": "Water freezes at around zero degrees Celsius under standard atmospheric pressure."
+    },
+    {
+      "id": "text-20",
+      "prediction": false,
+      "expected": false,
+      "latency_ms": 0.001,
+      "selected_passage": null
+    }
+  ],
+  "cost_basis": "Local CPU inference. No metered provider calls. Compute cost not priced."
+}
