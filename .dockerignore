@@ -1,0 +1,10 @@
+**
+!backend/
+!backend/app/
+!backend/app/**
+!backend/requirements-production.txt
+!backend/deploy.py
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
