@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { AnalysisState } from "../api/AnalyzeResult.ts";
 import { Button, ResultState } from "../components";
@@ -15,6 +15,12 @@ export default function PopupPanel() {
     const [opening_error, set_opening_error] = useState(false);
     const in_progress = useRef(false);
     const analyze_button = useRef<HTMLButtonElement>(null);
+    const outcome_panel = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        if (state && state.kind !== "loading") outcome_panel.current?.focus();
+    }, [state]);
+
     const result = state && "result" in state ? state.result : null;
 
     async function analyze() {
@@ -56,7 +62,7 @@ export default function PopupPanel() {
         <main className="clearvote-popup">
             <h1>ClearVote</h1>
             <p className="clearvote-muted">
-                Analyze sends a short passage from this public page to the ClearVote backend.
+                Analyze sends a short public passage to ClearVote. The backend may look up an extracted claim with a fact-check provider.
             </p>
             <div className="clearvote-popup-actions">
                 <Button ref={analyze_button} onClick={analyze} disabled={opening || state?.kind === "loading"}>
@@ -66,7 +72,11 @@ export default function PopupPanel() {
                     <Button variant="secondary" onClick={dismiss} disabled={opening}>Dismiss</Button>
                 )}
             </div>
-            {state && <ResultState state={state} on_retry={analyze} />}
+            {state && (
+                <section ref={outcome_panel} tabIndex={-1} aria-label="Analysis status">
+                    <ResultState state={state} on_retry={analyze} />
+                </section>
+            )}
             {result && <Button onClick={learn_more} disabled={opening}>Learn More</Button>}
             {opening_error && <p role="alert">The results page could not open. Try Learn More again.</p>}
         </main>

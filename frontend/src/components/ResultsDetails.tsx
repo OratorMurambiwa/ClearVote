@@ -3,11 +3,12 @@ import Card from "./Card.tsx";
 import ResultState from "./ResultState.tsx";
 import SourceCard from "./SourceCard.tsx";
 
-export default function ResultsDetails({ state }: { state: AnalysisState }) {
+export default function ResultsDetails({ state, embedded = false }: { state: AnalysisState; embedded?: boolean }) {
     const result = "result" in state ? state.result : null;
 
+    const Container = embedded ? "section" : "main";
     return (
-        <main className="clearvote-results">
+        <Container className="clearvote-results">
             <header className="clearvote-results-header">
                 <p className="clearvote-label">ClearVote</p>
                 <h1>Analysis result</h1>
@@ -46,6 +47,6 @@ export default function ResultsDetails({ state }: { state: AnalysisState }) {
                     </section>
                 </>
             )}
-        </main>
+        </Container>
     );
 }

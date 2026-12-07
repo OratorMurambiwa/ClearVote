@@ -4,21 +4,33 @@ Carnegie Young Leaders Fellowship 2026–2027 project to help identify political
 
 ## Getting Started
 
-ClearVote is in early development. You can load the browser extension shell and run the backend text-preprocessing tests. The extension currently shows a placeholder popup and extracts up to 5,000 characters of page text locally, logging only the extracted length. The FastAPI backend exposes a local health check. The full claim-analysis flow is still in development.
+Use Python 3.11 or newer, Node 24, Git, and Chrome. Clone the repository,
+then run these commands from its root:
 
-Clone the repository with Git and enter its root directory:
-
-```bash
+```sh
 git clone https://github.com/OratorMurambiwa/ClearVote.git
 cd ClearVote
+python -m pip install -r backend/requirements-dev.txt
+npm --prefix frontend ci
+python -m uvicorn backend.app.main:app --reload
 ```
 
-Follow the component guides:
+In a second terminal, start the site with `npm --prefix frontend run dev`
+or package the extension with
+`npm --prefix frontend run build:extension -- --mode development`.
+Open `chrome://extensions` in Developer mode and load `extension/dist`.
+Use a public article or the local browser fixtures for a demo.
 
-- [Browser extension setup and verification](extension/README.md) — requires Google Chrome; no build step or package installation.
-- [Backend setup and tests](backend/README.md) — requires Python 3.11 or newer. Starting the server requires the backend packages, while the preprocessing tests use the standard library.
+The evidence pipeline uses an authorized provider only when configured.
+Without a key, it can show a verification-unavailable state.
+See [local development](docs/local-development.md), the [demo walkthrough](docs/demo.md),
+and the component guides for [the backend](backend/README.md) and
+[the extension](extension/README.md).
 
-No API keys or environment variables are needed for these steps. The [Analyze API contract](docs/api-contract.md) describes the planned integration, and the [Milestone 2 checklist](docs/milestone-2.md) defines the intended end-to-end behavior.
+For production configuration, see [deployment](docs/deployment.md).
+Review the [architecture](docs/architecture.md),
+[privacy disclosure draft](docs/privacy-disclosure-draft.md), and
+[MVP acceptance audit](docs/mvp-acceptance.md) before a public release.
 
 ## Contributing
 

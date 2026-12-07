@@ -56,7 +56,7 @@ export async function analyze_text(
         }
         return {
             kind: "error",
-            message: response.status === 504
+            message: [429, 503, 504].includes(response.status)
                 ? ERROR_MESSAGES.SERVICE_UNAVAILABLE
                 : ERROR_MESSAGES.ANALYSIS_FAILED,
         };

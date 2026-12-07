@@ -19,10 +19,19 @@ CLEARVOTE_BROWSER_FIXTURES=1 python -m uvicorn backend.tests.BrowserFixture:app 
 ```
 
 In PowerShell, set `$env:CLEARVOTE_BROWSER_FIXTURES='1'` before starting
-Uvicorn. Ensure `CLEARVOTE_ENABLE_MOCK_ANALYSIS` is unset. Install Playwright
-and Chromium in temporary tooling, set `CLEARVOTE_PLAYWRIGHT_MODULE`
-to the full directory of that Playwright package when it is outside
-the source tree, then run:
+Uvicorn. Ensure `CLEARVOTE_ENABLE_MOCK_ANALYSIS` is unset. Install browser
+tooling outside the source tree. In a POSIX shell:
+
+```sh
+tool_dir="$(mktemp -d)"
+npm install --prefix "$tool_dir" playwright@1.65.2
+node "$tool_dir/node_modules/playwright/cli.js" install chromium --no-shell
+export CLEARVOTE_PLAYWRIGHT_MODULE="$tool_dir/node_modules/playwright"
+```
+
+On Windows use an absolute temporary directory with `npm install --prefix`
+and set `$env:CLEARVOTE_PLAYWRIGHT_MODULE` to its `node_modules/playwright`
+directory. Then run:
 
 ```sh
 node --test frontend/tests/browser/LocalFlow.test.cjs

@@ -79,3 +79,13 @@ test("Learn More opens a local results page with only an opaque ID", async () =>
     assert.equal((await take_result("#" + id, chrome)).kind, "no-evidence");
     assert.equal((await take_result("#unexpected", chrome)).kind, "error");
 });
+
+test("related fact checks provide context without an in-page warning", () => {
+    assert.equal(should_warn({
+        claim: "Example",
+        status: "RELATED_FACT_CHECK",
+        assessment: "Related context",
+        explanation: "Different scope",
+        sources: [{ url: "https://example.org/review" }],
+    }), false);
+});

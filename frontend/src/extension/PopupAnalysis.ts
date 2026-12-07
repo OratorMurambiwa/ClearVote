@@ -6,7 +6,7 @@ import { show_page_warning } from "./PageWarning.ts";
 
 export function should_warn(result: AnalyzeResult) {
     return !is_mock_result(result) && result.sources.length > 0
-        && ["RELEVANT_FACT_CHECK", "RELATED_FACT_CHECK", "CONFLICTING_EVIDENCE"].includes(result.status);
+        && ["RELEVANT_FACT_CHECK", "CONFLICTING_EVIDENCE"].includes(result.status);
 }
 
 export async function run_popup_analysis(endpoint: string, dependencies = {

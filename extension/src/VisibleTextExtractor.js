@@ -21,12 +21,19 @@
 
         static extract_visible_text() {
             const page = new URL(location.href);
+            let path;
+            try {
+                path = decodeURIComponent(page.pathname);
+            } catch {
+                return "";
+            }
             const private_labels = /^(?:mail|webmail|inbox|chat|messages?|account|login|banking|mychart|patient)$/i;
             const private_path = /(?:^|[\/._-])(?:inbox|messages?|mail|account|login|signin|sign-in|private|banking|checkout|patient|mychart|portal)(?:$|[\/._-])/i;
             if (
                 !["http:", "https:"].includes(page.protocol)
                 || page.hostname.split(".").some((label) => private_labels.test(label))
-                || private_path.test(page.pathname)
+                || private_path.test(path)
+                || [...page.searchParams.keys()].some((key) => /^(?:token|session|password|api[_-]?key|access[_-]?token)$/i.test(key))
                 || document.querySelector("input[type='password']")
             ) return "";
 
