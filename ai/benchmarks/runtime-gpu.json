@@ -1,0 +1,12 @@
+{
+  "candidate": "deberta",
+  "device": "cuda",
+  "cpu_threads": 2,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "logical_cpus": 14,
+  "host_memory_bytes": 16017846272,
+  "cuda_available": false,
+  "torch": "2.15.0+cpu",
+  "status": "unavailable",
+  "reason": "CUDA runtime or GPU unavailable"
+}
