@@ -4,7 +4,7 @@ Carnegie Young Leaders Fellowship 2026–2027 project to help identify political
 
 ## Getting Started
 
-ClearVote is in early development. You can load the browser extension shell and run the backend text-preprocessing tests. The extension currently shows a placeholder popup and extracts up to 5,000 characters of page text locally, logging only the extracted length. A backend API server and the full claim-analysis flow are not implemented yet.
+ClearVote is in early development. You can load the browser extension shell and run the backend text-preprocessing tests. The extension currently shows a placeholder popup and extracts up to 5,000 characters of page text locally, logging only the extracted length. The FastAPI backend exposes a local health check. The full claim-analysis flow is still in development.
 
 Clone the repository with Git and enter its root directory:
 
@@ -16,7 +16,7 @@ cd ClearVote
 Follow the component guides:
 
 - [Browser extension setup and verification](extension/README.md) — requires Google Chrome; no build step or package installation.
-- [Backend setup and tests](backend/README.md) — requires Python 3; uses the standard library only.
+- [Backend setup and tests](backend/README.md) — requires Python 3.11 or newer. Starting the server requires the backend packages, while the preprocessing tests use the standard library.
 
 No API keys or environment variables are needed for these steps. The [Analyze API contract](docs/api-contract.md) describes the planned integration, and the [Milestone 2 checklist](docs/milestone-2.md) defines the intended end-to-end behavior.
 

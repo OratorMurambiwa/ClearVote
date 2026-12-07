@@ -1,28 +1,51 @@
 # ClearVote Backend
 
-The backend currently contains text preprocessing and its unit tests. There is no API server to start yet. `POST /analyze` is defined in the [API contract](../docs/api-contract.md), but is not implemented as an HTTP endpoint.
+The FastAPI scaffold exposes `GET /health`. Text preprocessing is available
+and has its own unit tests. [The API contract](../docs/api-contract.md) describes
+the planned `POST /analyze` endpoint.
 
 ## Prerequisites
 
-- Python 3 (the test command below has been verified with Python 3.12).
-- A local clone of this repository (see the [root setup guide](../README.md#getting-started)).
+- Python 3.11 or newer with pip.
+- A local clone of this repository. See the [root setup guide](../README.md#getting-started).
 
-The current code uses only the Python standard library. No package installation, virtual environment, API keys, or environment variables are required to run these tests.
+## Install and start the backend
 
-## Run the Tests
+From the repository root:
 
-From the repository root (the directory containing `backend/`), run:
-
-```bash
-python3 -m unittest backend.tests.TestAnalyzeRequestPreprocessor
+```sh
+python -m pip install -r backend/requirements.txt
+python -m uvicorn backend.app.main:app --reload
 ```
 
-Expected output includes `Ran 7 tests` and `OK`. The tests cover valid input, whitespace normalization, empty and non-string input rejection, and the 5,000-character limit.
+Use `python3` in place of `python` if that is how your interpreter is named.
+Open [the local health endpoint](http://127.0.0.1:8000/health) with the server
+running. With the default configuration, it returns:
 
-If your Python 3 executable is named `python` (common on Windows), substitute `python` for `python3`. If the command cannot import `backend`, check that your terminal is in the repository root rather than inside `backend/`.
+```json
+{"status":"ok","environment":"development"}
+```
 
-## Current Behavior
+## Run the preprocessing tests
 
-`AnalyzeRequestPreprocessor.preprocess_text()` collapses whitespace, rejects empty or non-string input, and rejects text longer than 5,000 characters after normalization. Invalid input raises `ValueError`.
+From the repository root:
 
-These tests verify preprocessing only. Claim detection, evidence retrieval, HTTP error responses, and extension-to-backend integration remain future work.
+```sh
+python -m unittest backend.tests.TestAnalyzeRequestPreprocessor
+```
+
+Expected output includes `Ran 7 tests` and `OK`. The suite uses the Python
+standard library and covers valid input, whitespace normalization, empty and
+non-string input rejection, and the 5,000-character limit. If Python cannot
+import `backend`, check that your terminal is in the repository root.
+
+## Configuration and current behavior
+
+The backend reads `CLEARVOTE_ENV` from the process environment and defaults to
+`development`. The [example environment file](.env.example) documents available
+configuration names. Uvicorn's command above uses the process environment
+directly. `CLEARVOTE_ALLOWED_ORIGIN` is reserved for CORS configuration.
+
+No API keys are required for the health check or tests. Keep credentials out of
+source control. The extension and backend can be verified independently.
+Claim detection, evidence retrieval, and HTTP analysis remain future work.
