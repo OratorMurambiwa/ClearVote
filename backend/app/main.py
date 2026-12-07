@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 
 from backend.app.config.ApplicationConfig import ApplicationConfig
 from backend.app.routes.AnalyzeRoute import analysis_service, router
+from backend.deploy import AnalysisRequestLimits
 
 
 async def invalid_request(
@@ -30,6 +31,7 @@ def create_app() -> FastAPI:
         title=ApplicationConfig.APP_NAME,
         version=ApplicationConfig.APP_VERSION,
     )
+    application.add_middleware(AnalysisRequestLimits)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=ApplicationConfig.get_allowed_origins(),
