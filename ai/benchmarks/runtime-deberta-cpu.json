@@ -1,0 +1,65 @@
+{
+  "candidate": "deberta",
+  "device": "cpu",
+  "cpu_threads": 2,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "logical_cpus": 14,
+  "host_memory_bytes": 16017846272,
+  "cuda_available": false,
+  "torch": "2.15.0+cpu",
+  "cached_initialization_ms": 3978.930699871853,
+  "rss_after_load_bytes": 559091712,
+  "first_inference_ms": 250.01509999856353,
+  "model": "cross-encoder/nli-deberta-v3-small",
+  "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+  "warm_measurements": [
+    {
+      "concurrent_workers": 1,
+      "requests": 12,
+      "throughput_requests_per_second": 8.378273461050103,
+      "median_service_ms": 115.3247500769794,
+      "p95_service_ms": 139.35002997750416,
+      "service_ms": [
+        145.43049992062151,
+        115.79589988104999,
+        115.63140014186502,
+        113.57970000244677,
+        116.7754998896271,
+        134.3751000240445,
+        123.68590012192726,
+        111.88329989090562,
+        104.79189991019666,
+        115.01810001209378,
+        112.94650007039309,
+        112.77519981376827
+      ],
+      "wall_seconds": 1.4322760000359267
+    },
+    {
+      "concurrent_workers": 2,
+      "requests": 12,
+      "throughput_requests_per_second": 6.793664024882051,
+      "median_service_ms": 291.3318999344483,
+      "p95_service_ms": 358.05048989132047,
+      "service_ms": [
+        275.6144998129457,
+        240.1112001389265,
+        251.41189992427826,
+        284.0881000738591,
+        312.9712000954896,
+        351.63839999586344,
+        357.2664998937398,
+        359.0086998883635,
+        298.5756997950375,
+        314.2623999156058,
+        235.37090001627803,
+        178.6060999147594
+      ],
+      "wall_seconds": 1.7663517000619322
+    }
+  ],
+  "status": "measured",
+  "rss_before_load_bytes": 220147712,
+  "sampled_peak_rss_bytes": 784818176,
+  "rss_sample_interval_ms": 20
+}

@@ -1,0 +1,65 @@
+{
+  "candidate": "bart",
+  "device": "cpu",
+  "cpu_threads": 2,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "logical_cpus": 14,
+  "host_memory_bytes": 16017846272,
+  "cuda_available": false,
+  "torch": "2.15.0+cpu",
+  "cached_initialization_ms": 3951.6628000419587,
+  "rss_after_load_bytes": 484884480,
+  "first_inference_ms": 3021.0082000121474,
+  "model": "facebook/bart-large-mnli",
+  "revision": "d7645e127eaf1aefc7862fd59a17a5aa8558b8ce",
+  "warm_measurements": [
+    {
+      "concurrent_workers": 1,
+      "requests": 12,
+      "throughput_requests_per_second": 3.1639525402397726,
+      "median_service_ms": 304.45405014324933,
+      "p95_service_ms": 369.8847848572768,
+      "service_ms": [
+        334.0533999726176,
+        342.7923999261111,
+        302.9247000813484,
+        291.85219993814826,
+        305.98340020515025,
+        361.7868998553604,
+        379.78219985961914,
+        295.54910003207624,
+        285.190099850297,
+        317.4255997873843,
+        276.89630002714694,
+        292.701099999249
+      ],
+      "wall_seconds": 3.7927244000602514
+    },
+    {
+      "concurrent_workers": 2,
+      "requests": 12,
+      "throughput_requests_per_second": 2.294689230527833,
+      "median_service_ms": 804.6911999117583,
+      "p95_service_ms": 1231.2835649587214,
+      "service_ms": [
+        677.1295999642462,
+        701.8858999945223,
+        641.0513001028448,
+        694.6436001453549,
+        675.659199943766,
+        761.8421998340636,
+        1020.946899894625,
+        847.540199989453,
+        1135.4714999906719,
+        1348.3871999196708,
+        980.6969999335706,
+        861.5592001006007
+      ],
+      "wall_seconds": 5.229466299992055
+    }
+  ],
+  "status": "measured",
+  "rss_before_load_bytes": 219983872,
+  "sampled_peak_rss_bytes": 1935486976,
+  "rss_sample_interval_ms": 20
+}
