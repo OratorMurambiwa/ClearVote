@@ -1,32 +1,34 @@
 """Issue #10 HTTP integration spike; no production adapter or private page data."""
 
+import argparse
 import asyncio
 import json
+import os
 import platform
 from importlib.metadata import version
+from unittest.mock import patch
 
 import httpx
-from fastapi import FastAPI
 from tavily import AsyncTavilyClient
 
+from backend.app.main import app
 
-async def run_checks():
+
+async def run_checks(probe_gdelt=False):
     """Check ASGI calls, provider-shaped responses, failures, and public GDELT."""
     results = {"python": platform.python_version(), "packages": {
         name: version(name) for name in ("fastapi", "uvicorn", "httpx", "tavily-python")
     }}
-    app = FastAPI()
-
-    @app.get("/health")
-    def health_check():
-        return {"status": "ok", "environment": "development"}
-
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),
                                  base_url="http://test") as client:
-        response = await client.get("/health")
+        with patch.dict(os.environ, {"CLEARVOTE_ENV": "compatibility-check"}):
+            response = await client.get("/health")
         assert response.status_code == 200
-        assert response.json()["status"] == "ok"
-    results["asgi_health_spike"] = "passed (replicated scaffold route, not imported PR)"
+        assert response.json() == {"status": "ok", "environment": "compatibility-check"}
+        schema = await client.get("/openapi.json")
+        assert schema.status_code == 200
+        assert "/health" in schema.json()["paths"]
+    results["asgi_health"] = "passed: backend.app.main:app, environment override, OpenAPI route"
 
     def provider_stub(request):
         if request.url.path == "/timeout":
@@ -61,6 +63,11 @@ async def run_checks():
     assert callable(AsyncTavilyClient.search)
     results["tavily_sdk_import"] = "passed; no authenticated call performed"
 
+    if not probe_gdelt:
+        results["gdelt_live"] = {"status": "skipped", "note": "See the retrieval benchmark in PR #69"}
+        print(json.dumps(results, indent=2))
+        return
+
     # Fixed public topic only. Never print request URLs or provider response bodies.
     try:
         async with httpx.AsyncClient(timeout=20) as client:
@@ -81,4 +88,6 @@ async def run_checks():
 
 
 if __name__ == "__main__":
-    asyncio.run(run_checks())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--probe-gdelt", action="store_true", help="Opt in to a public GDELT query.")
+    asyncio.run(run_checks(parser.parse_args().probe_gdelt))
