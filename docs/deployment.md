@@ -88,3 +88,15 @@ the demo service before the extension's 15-second client deadline applies.
 Avoid automated keepalive traffic. To roll back, restore the previously
 verified backend revision and matching static build, then rerun the health,
 readiness, and CORS checks.
+
+## Local observations and remaining verification
+
+The locked dependencies installed and passed pip check in a clean Windows
+Python 3.14 environment. One native startup reached the first loopback
+health response in 1.199 seconds and used approximately 59.1 MiB of process
+tree RSS with models disabled. A non-civic request returned
+`NO_CHECKABLE_CLAIM`. The startup forced evidence mode even when the parent
+environment set the development mock flag. These are one local observation,
+not a container or a cloud benchmark. Docker was unavailable on the local
+host, so image build, Linux resource sizing, and live endpoint verification
+remain pending.
