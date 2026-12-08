@@ -1,18 +1,37 @@
 # ClearVote browser extension
 
-Run the backend locally on port 8000. For the development flow use the mock
-`POST /analyze` endpoint from issue #21. From the repository root run:
+
+## Prerequisites
+
+- Google Chrome with access to Developer mode.
+- Node.js and npm, plus a local clone from the [root setup guide](../README.md#getting-started).
+- The [local backend](../backend/README.md) running on port 8000. The development mock requires no API keys.
+
+## Install and verify
+
+From the repository root, build the extension.
 
 ```sh
 npm --prefix frontend ci
 npm --prefix frontend run build:extension
 ```
 
-In Chrome, open `chrome://extensions`, enable Developer mode, and load the
-unpacked `extension/dist` directory. Reload that extension after rebuilding.
-Open a public article, open the ClearVote popup, and choose Analyze.
-The development mock is labeled in the popup. Learn More opens the
-extension's detailed results tab.
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Choose **Load unpacked** and select `extension/dist`.
+3. Open Chrome's Extensions menu and select **ClearVote**. Pin it for easier access.
+4. Open a public HTTP or HTTPS article, reopen the popup, and choose **Analyze**.
+5. Confirm the mock result is labeled and choose **Learn More** to open its results tab.
+
+## Reload and troubleshoot
+
+After editing the extension, rebuild it, click **Reload** on its card in
+`chrome://extensions`, and reopen the popup. If loading fails, confirm that you
+selected `extension/dist` and check the card's **Errors** button. To see popup
+logs, right-click the popup and choose **Inspect**. Chrome internal pages are
+excluded. A public page without visible article content may yield no passage.
+Visibility filters reduce what is collected; use public pages for testing.
+
+## Permissions and handoff
 
 ClearVote uses `activeTab` and `scripting` to read a short passage only
 after Analyze. It does not install browsing-wide content scripts. The build
