@@ -71,3 +71,7 @@ export function parse_result(value: unknown): AnalysisState {
         },
     };
 }
+
+export function is_mock_result(result: AnalyzeResult) {
+    return /^mock result\b/i.test(result.assessment.trim());
+}

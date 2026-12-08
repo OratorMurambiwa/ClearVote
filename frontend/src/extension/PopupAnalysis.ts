@@ -1,11 +1,8 @@
+import { is_mock_result } from "../api/AnalyzeResult.ts";
 import { analyze_text } from "../api/AnalyzeClient.ts";
 import type { AnalysisState, AnalyzeResult } from "../api/AnalyzeResult.ts";
 import { capture_passage } from "./ExtensionBridge.ts";
 import { show_page_warning } from "./PageWarning.ts";
-
-export function is_mock_result(result: AnalyzeResult) {
-    return /^mock result\b/i.test(result.assessment.trim());
-}
 
 export function should_warn(result: AnalyzeResult) {
     return !is_mock_result(result) && result.sources.length > 0
@@ -14,7 +11,7 @@ export function should_warn(result: AnalyzeResult) {
 
 export async function run_popup_analysis(endpoint: string, dependencies = {
     capture: capture_passage, analyze: analyze_text, warn: show_page_warning,
-}): Promise<AnalysisState> {
+}, allow_mock = false): Promise<AnalysisState> {
     let captured: Awaited<ReturnType<typeof capture_passage>>;
     try {
         captured = await dependencies.capture();
@@ -26,7 +23,7 @@ export async function run_popup_analysis(endpoint: string, dependencies = {
     }
 
     const signal = AbortSignal.timeout(15000);
-    const state = await dependencies.analyze(captured.text, { endpoint, signal });
+    const state = await dependencies.analyze(captured.text, { endpoint, signal, allow_mock });
     if (signal.aborted) {
         return { kind: "error", message: "Analysis timed out. Try again later." };
     }

@@ -7,7 +7,7 @@ import { run_popup_analysis } from "./PopupAnalysis.ts";
 import "../styles/global.css";
 import "./popup.css";
 
-declare const __CLEARVOTE_API_URL__: string;
+import { ALLOW_MOCK_ANALYSIS, ANALYSIS_ENDPOINT } from "../api/RuntimeEnvironment.ts";
 
 export default function PopupPanel() {
     const [state, set_state] = useState<AnalysisState | null>(null);
@@ -23,7 +23,7 @@ export default function PopupPanel() {
         set_opening_error(false);
         set_state({ kind: "loading" });
         try {
-            set_state(await run_popup_analysis(__CLEARVOTE_API_URL__));
+            set_state(await run_popup_analysis(ANALYSIS_ENDPOINT, undefined, ALLOW_MOCK_ANALYSIS));
         } catch {
             set_state({ kind: "error", message: "ClearVote could not complete this analysis." });
         } finally {
