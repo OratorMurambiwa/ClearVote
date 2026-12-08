@@ -1,96 +1,53 @@
-/**
- * Safely extracts a limited amount of visible webpage text
- * for ClearVote analysis.
- */
-class VisibleTextExtractor {
-    static MAX_TEXT_LENGTH = 5000;
+{
+    /** Selects a short, visible passage only when a user requests analysis. */
+    class VisibleTextExtractor {
+        static MAX_TEXT_LENGTH = 1000;
+        static EXCLUDED = [
+            "form", "input", "textarea", "select", "button", "script", "style", "noscript",
+            "nav", "footer", "aside", "[hidden]", "[aria-hidden='true']", "[inert]",
+            "[contenteditable]:not([contenteditable='false'])", "[role='dialog']",
+            "[role='textbox']", "[data-clearvote-warning]",
+        ].join(",");
 
-    /**
-     * Check whether an element is visible to the user.
-     */
-    static is_visible(element) {
-        const style = window.getComputedStyle(element);
-
-        return (
-            style.display !== "none" &&
-            style.visibility !== "hidden" &&
-            style.opacity !== "0" &&
-            !element.hidden &&
-            element.getAttribute("aria-hidden") !== "true"
-        );
-    }
-
-    /**
-     * Check whether an element is inside content
-     * that ClearVote should avoid collecting.
-     */
-    static is_excluded(element) {
-        const excluded_selectors = [
-            "form",
-            "input",
-            "textarea",
-            "select",
-            "button",
-            "script",
-            "style",
-            "noscript",
-            "nav",
-            "footer",
-            "[contenteditable='true']"
-        ];
-
-        return Boolean(element.closest(excluded_selectors.join(",")));
-    }
-
-    /**
-     * Extract visible article or main-page text.
-     */
-    static extract_visible_text() {
-        const selectors = [
-            "article h1",
-            "article h2",
-            "article h3",
-            "article p",
-            "article li",
-            "main h1",
-            "main h2",
-            "main h3",
-            "main p",
-            "main li",
-            "blockquote"
-        ];
-
-        const elements = document.querySelectorAll(
-            selectors.join(",")
-        );
-
-        const text_parts = [];
-
-        for (const element of elements) {
-            if (!VisibleTextExtractor.is_visible(element)) {
-                continue;
+        static is_visible(element) {
+            for (let node = element; node; node = node.parentElement) {
+                const style = window.getComputedStyle(node);
+                if (style.display === "none" || style.visibility !== "visible" || style.opacity === "0") {
+                    return false;
+                }
             }
-
-            if (VisibleTextExtractor.is_excluded(element)) {
-                continue;
-            }
-
-            const text = element.innerText
-                .replace(/\s+/g, " ")
-                .trim();
-
-            if (text) {
-                text_parts.push(text);
-            }
+            return true;
         }
 
-        const combined_text = text_parts.join(" ");
+        static extract_visible_text() {
+            const page = new URL(location.href);
+            const private_labels = /^(?:mail|webmail|inbox|chat|messages?|account|login|banking|mychart|patient)$/i;
+            const private_path = /(?:^|[\/._-])(?:inbox|messages?|mail|account|login|signin|sign-in|private|banking|checkout|patient|mychart|portal)(?:$|[\/._-])/i;
+            if (
+                !["http:", "https:"].includes(page.protocol)
+                || page.hostname.split(".").some((label) => private_labels.test(label))
+                || private_path.test(page.pathname)
+                || document.querySelector("input[type='password']")
+            ) return "";
 
-        return combined_text
-            .replace(/\s+/g, " ")
-            .trim()
-            .slice(0, VisibleTextExtractor.MAX_TEXT_LENGTH);
+            const blocks = document.querySelectorAll("article p, article blockquote, main p, main blockquote");
+            for (const block of blocks) {
+                if (block.closest(VisibleTextExtractor.EXCLUDED) || !VisibleTextExtractor.is_visible(block)) continue;
+                const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+                let passage = "";
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                    const parent = node.parentElement;
+                    if (!parent || parent.closest(VisibleTextExtractor.EXCLUDED)) continue;
+                    if (!VisibleTextExtractor.is_visible(parent)) continue;
+                    passage += node.textContent;
+                    if (passage.length >= VisibleTextExtractor.MAX_TEXT_LENGTH) break;
+                }
+                const clean = passage.replace(/\s+/g, " ").trim();
+                if (clean) return Array.from(clean).slice(0, VisibleTextExtractor.MAX_TEXT_LENGTH).join("");
+            }
+            return "";
+        }
     }
-}
 
-globalThis.VisibleTextExtractor = VisibleTextExtractor;
+    globalThis.VisibleTextExtractor = VisibleTextExtractor;
+}

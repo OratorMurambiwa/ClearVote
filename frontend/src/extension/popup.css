@@ -1,0 +1,20 @@
+.clearvote-popup {
+    width: min(var(--popup-width), 100vw);
+    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-4);
+}
+
+.clearvote-popup h1 {
+    font-size: var(--font-size-xl);
+}
+
+.clearvote-popup > p {
+    line-height: 1.5;
+}
+
+.clearvote-popup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
