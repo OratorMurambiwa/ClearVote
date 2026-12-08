@@ -7,7 +7,7 @@ test("keyboard users can submit a public passage on the static site", { timeout:
     const browser = await chromium.launch({ channel: "chromium", headless: true });
     try {
         const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
-        await page.goto("http://127.0.0.1:5173");
+        await page.goto("http://127.0.0.1:5173/analysis");
         const passage = page.getByRole("textbox", { name: "Short public passage" });
         assert.equal(await passage.getAttribute("aria-describedby"), "public-help");
         await page.keyboard.press("Tab");
