@@ -1,7 +1,7 @@
 # ClearVote Backend
 
 The FastAPI backend exposes `GET /health`. Text preprocessing is available
-and has its own unit tests. [The API contract](../docs/api-contract.md) describes `POST /analyze` endpoint.
+and has its own unit tests. [The API contract](../docs/api-contract.md) describes the `POST /analyze` endpoint.
 
 ## Prerequisites
 
@@ -43,7 +43,16 @@ import `backend`, check that your terminal is in the repository root.
 The backend reads `CLEARVOTE_ENV` from the process environment and defaults to
 `development`. The [example environment file](.env.example) documents available
 configuration names. Uvicorn's command above uses the process environment
-directly. `CLEARVOTE_ALLOWED_ORIGIN` is reserved for CORS configuration.
+directly.
+
+Configure browser access using `CLEARVOTE_ALLOWED_ORIGIN`, a comma-separated
+list of exact origins. Development defaults to `http://localhost:5173` and
+`http://127.0.0.1:5173`. Production defaults to an empty allowlist and rejects
+wildcards. The API does not permit cross-origin credentials.
+
+`CLEARVOTE_ANALYSIS_TIMEOUT_SECONDS` defaults to 10 seconds. A deadline returns
+HTTP 504 with `SERVICE_UNAVAILABLE`. Unexpected analysis errors return HTTP 500
+with `ANALYSIS_FAILED`. Both omit exception details and request text.
 
 No API keys are required for the health check or tests. Keep credentials out of
 source control. The extension and backend can be verified independently.
