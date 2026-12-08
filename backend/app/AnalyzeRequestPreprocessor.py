@@ -3,6 +3,10 @@
 MAX_TEXT_LENGTH = 5000
 
 
+class TextTooLongError(ValueError):
+    """The normalized passage exceeds the supported length."""
+
+
 class AnalyzeRequestPreprocessor:
     """Validates and cleans text before it enters the analysis pipeline."""
 
@@ -19,7 +23,7 @@ class AnalyzeRequestPreprocessor:
             raise ValueError("Text is required.")
 
         if len(cleaned_text) > MAX_TEXT_LENGTH:
-            raise ValueError(
+            raise TextTooLongError(
                 f"Text exceeds the {MAX_TEXT_LENGTH} character limit."
             )
 

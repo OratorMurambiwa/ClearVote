@@ -2,7 +2,7 @@
 
 The FastAPI scaffold exposes `GET /health`. Text preprocessing is available
 and has its own unit tests. [The API contract](../docs/api-contract.md) describes
-the planned `POST /analyze` endpoint.
+the `POST /analyze` endpoint.
 
 ## Prerequisites
 
@@ -48,4 +48,18 @@ directly. `CLEARVOTE_ALLOWED_ORIGIN` is reserved for CORS configuration.
 
 No API keys are required for the health check or tests. Keep credentials out of
 source control. The extension and backend can be verified independently.
-Claim detection, evidence retrieval, and HTTP analysis remain future work.
+
+## Try the mock analysis endpoint
+
+Send JSON containing a text field, for example `{"text":"Example claim."}`, to
+`POST /analyze`. The endpoint returns a labeled mock `NOT_ENOUGH_EVIDENCE` with no
+sources. It performs no verification or retrieval. Invalid JSON or missing or
+blank text returns HTTP 422 with `INVALID_REQUEST`. A normalized passage over
+5,000 characters returns HTTP 413 with `TEXT_TOO_LONG`.
+
+From the repository root, install the HTTP test dependency and run the suite.
+
+```sh
+python -m pip install httpx
+python -m unittest discover -s backend/tests -p 'Test*.py' -v
+```
